@@ -1,0 +1,41 @@
+{
+  "cases": [
+    {
+      "repository": "tests/fixtures/evaluation_repo",
+      "project_id": "hade-qa-evaluation-fixture",
+      "question": "Where is the login workflow that opens the database and authenticates a user implemented?",
+      "expected_evidence_files": ["app.py"],
+      "expected_line_ranges": [
+        {"file_path": "app.py", "start_line": 5, "end_line": 7}
+      ],
+      "expected_dependency_chains": [
+        ["app.py", "auth.py"],
+        ["app.py", "database.py"]
+      ],
+      "expected_abstention": false,
+      "answer_criteria": ["login connects to the database", "login calls authenticate"]
+    },
+    {
+      "repository": "tests/fixtures/evaluation_repo",
+      "project_id": "hade-qa-evaluation-fixture",
+      "question": "Which function checks a username and password?",
+      "expected_evidence_files": ["auth.py"],
+      "expected_line_ranges": [
+        {"file_path": "auth.py", "start_line": 1, "end_line": 2}
+      ],
+      "expected_abstention": false,
+      "answer_criteria": ["authenticate accepts username and password"]
+    },
+    {
+      "repository": "tests/fixtures/evaluation_repo",
+      "project_id": "hade-qa-evaluation-fixture",
+      "question": "Which function creates a SQLite database connection?",
+      "expected_evidence_files": ["database.py"],
+      "expected_line_ranges": [
+        {"file_path": "database.py", "start_line": 4, "end_line": 5}
+      ],
+      "expected_abstention": false,
+      "answer_criteria": ["connect calls sqlite3.connect"]
+    }
+  ]
+}
