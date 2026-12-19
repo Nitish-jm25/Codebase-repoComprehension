@@ -1,7 +1,7 @@
 {
   "cases": [
     {
-      "repository": "tests/fixtures/evaluation_repo",
+      "repository": "../tests/fixtures/evaluation_repo",
       "project_id": "hade-qa-evaluation-fixture",
       "question": "Where is the login workflow that opens the database and authenticates a user implemented?",
       "expected_evidence_files": ["app.py"],
@@ -16,7 +16,7 @@
       "answer_criteria": ["login connects to the database", "login calls authenticate"]
     },
     {
-      "repository": "tests/fixtures/evaluation_repo",
+      "repository": "../tests/fixtures/evaluation_repo",
       "project_id": "hade-qa-evaluation-fixture",
       "question": "Which function checks a username and password?",
       "expected_evidence_files": ["auth.py"],
@@ -27,7 +27,7 @@
       "answer_criteria": ["authenticate accepts username and password"]
     },
     {
-      "repository": "tests/fixtures/evaluation_repo",
+      "repository": "../tests/fixtures/evaluation_repo",
       "project_id": "hade-qa-evaluation-fixture",
       "question": "Which function creates a SQLite database connection?",
       "expected_evidence_files": ["database.py"],
