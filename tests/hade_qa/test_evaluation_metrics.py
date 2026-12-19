@@ -56,11 +56,11 @@ def test_metrics_reject_nonpositive_k():
 
 def test_fallback_embedding_benchmark_uses_seeded_cases():
     root = Path(__file__).resolve().parents[2]
-    dataset_path = root / "example_dataset.json"
+    dataset_path = root / "examples" / "evaluation_dataset.json"
     result = benchmark_provider(
         EmbeddingProvider(use_pretrained=False),
         load_dataset(dataset_path),
-        root,
+        dataset_path.parent,
         k=5,
     )
     assert result["backend"] == "hashed"

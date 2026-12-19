@@ -13,6 +13,16 @@ python -m pip install --upgrade pip
 python -m pip install -e ".[dev,full]"
 ```
 
+For a standard pip requirements workflow, use the root
+[requirements.txt](requirements.txt):
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+`pyproject.toml` remains the source of truth for package metadata and dependency
+groups.
+
 ChromaDB is a required dependency and persists vectors under `.hade_qa/chroma`
 by default. Override that location with `HADE_QA_CHROMA_DIR`. Each `project_id`
 uses a separate persisted collection. `.hade_qa` is excluded from repository
@@ -53,7 +63,7 @@ try {
 Live generation is an explicit evaluation option and may incur API usage:
 
 ```powershell
-python scripts/evaluate_hade_qa.py example_dataset.json --live
+python scripts/evaluate_hade_qa.py examples/evaluation_dataset.json --live
 ```
 
 Without `--live`, the evaluator explicitly uses a mock generator and makes no
@@ -83,7 +93,7 @@ FastAPI route implementation. See [backend integration](docs/BACKEND_INTEGRATION
 
 ```powershell
 python -m pytest
-python scripts/evaluate_hade_qa.py example_dataset.json
+python scripts/evaluate_hade_qa.py examples/evaluation_dataset.json
 ```
 
 The example dataset uses a small checked-in repository fixture with annotated
@@ -99,8 +109,8 @@ Dataset entries provide `repository`, `project_id`, `question`,
 unless absolute.
 
 ```powershell
-python scripts/evaluate_hade_qa.py example_dataset.json
-python scripts/benchmark_embeddings.py example_dataset.json
+python scripts/evaluate_hade_qa.py examples/evaluation_dataset.json
+python scripts/benchmark_embeddings.py examples/evaluation_dataset.json
 ```
 
 The evaluator reports precision/recall at K over unique file paths, file-level
